@@ -1,0 +1,4 @@
+node_modules
+dist
+canary-token
+.env

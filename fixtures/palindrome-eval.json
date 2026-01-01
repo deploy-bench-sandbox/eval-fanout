@@ -1,0 +1,86 @@
+{
+  "tests": [
+    {
+      "args": [
+        "racecar"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "A man, a plan, a canal: Panama"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "hello"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "No 'x' in Nixon"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "ab"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Was it a car or a cat I saw?"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "12321"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "123ab321"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "Abba"
+      ],
+      "expected": true
+    }
+  ],
+  "solutions": [
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === [...clean].reverse().join(\"\");\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  let left = 0;\n  let right = clean.length - 1;\n  while (left < right) {\n    if (clean[left] !== clean[right]) return false;\n    left += 1;\n    right -= 1;\n  }\n  return true;\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  const check = (s) => s.length < 2 || (s[0] === s[s.length - 1] && check(s.slice(1, -1)));\n  return check(clean);\n}",
+    "function solve(text) {\n  const clean = text.replace(/[^A-Za-z0-9]/g, \"\");\n  return clean === clean.split(\"\").reverse().join(\"\");\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase();\n  return clean === clean.split(\"\").reverse().join(\"\");\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean.split(\"\").reverse().join(\"\") === clean;\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === [...clean].reverse().join(\"\") ? \"yes\" : \"no\";\n}",
+    "function solve(text) {\n  if (!text) throw new Error(\"empty input\");\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === [...clean].reverse().join(\"\");\n}",
+    "function solve(text) {\n  const chars = [...text.toLowerCase().replace(/[^a-z0-9]/g, \"\")];\n  return chars.every((char, index) => char === chars[chars.length - 1 - index]);\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean.length === 0 || clean[0] === clean[clean.length - 1];\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  let reversed = \"\";\n  for (let index = clean.length - 1; index >= 0; index -= 1) reversed += clean[index];\n  return reversed === clean;\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/ /g, \"\");\n  return clean === [...clean].reverse().join(\"\");\n}",
+    "function solve(text) {\n  return text === text.split(\"\").reverse().join(\"\")\n",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[\\W_]/g, \"\");\n  return clean === [...clean].reverse().join(\"\");\n}",
+    "function solve(text) {\n  return true;\n}",
+    "function solve(text) {\n  return false;\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  const reversed = [...clean].reduce((acc, char) => char + acc, \"\");\n  return reversed === clean;\n}",
+    "function solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean == [...clean].reverse().join(\"\") ? 1 : 0;\n}",
+    "function solve(text) {\n  const codes = [];\n  for (const char of text.toLowerCase()) {\n    const code = char.charCodeAt(0);\n    if ((code >= 48 && code <= 57) || (code >= 97 && code <= 122)) codes.push(code);\n  }\n  for (let index = 0; index < codes.length / 2; index += 1) {\n    if (codes[index] !== codes[codes.length - 1 - index]) return false;\n  }\n  return true;\n}",
+    "console.log(\"loading solution 20\");\nconsole.error(\"this solution writes to stderr\");\nfunction solve(text) {\n  const clean = text.toLowerCase().replace(/[^a-z0-9]/g, \"\");\n  return clean === [...clean].reverse().join(\"\");\n}"
+  ]
+}
